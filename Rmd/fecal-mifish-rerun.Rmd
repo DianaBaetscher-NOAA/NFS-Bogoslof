@@ -5,6 +5,11 @@ date: "2026-08-27"
 output: html_document
 ---
 
+
+NOTE: these are the data we're using for the manuscript prep (12/16/2026). It's possible that we could explore the possibility of combining data from both sequencing runs if there's reason to do so at a later point.
+
+
+
 There was obvious signs of cross-contamination from nearshore species gBlocks that were sequenced on the MiSeq immediately preceding the fur seal scats. 
 
 To have a clean dataset, we reran the same libraries and I'll process the data here using the same script as used previously.
@@ -13,6 +18,20 @@ To have a clean dataset, we reran the same libraries and I'll process the data h
 2. perform sequence analysis with dada2
 
 
+The first steps process the raw sequencing data. 
+To jump to the analysis in R after curating sequences for taxonomy, load the following libraries and then begin on line 630.
+
+```{r load-libraries}
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(ggplot2)
+library(tidyverse)
+
+# for adding distribution data
+library(rfishbase)
+
+```
 
 
 ## Cutadapt
@@ -250,17 +269,7 @@ For this project, I could try running the custom blast on the VM to quickly get 
 ###
 Look at the blastn output first and then determine if I want to use the gadid and salmon databases.
 
-```{r load-libraries}
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(ggplot2)
-library(tidyverse)
 
-# for adding distribution data
-library(rfishbase)
-
-```
 
 ```{r mifish-taxonomy}
 taxonomy <-read_tsv("../data/NFSfecal_mifish_shorttaxlineage.txt", col_names = F)
@@ -619,7 +628,20 @@ collapsed_taxonomy %>%
 Unfortunately, it looks like the re-run didn't eliminate all of the nearshore species... i.e., shiner perch and buffalo sculpin are still in there.
 
 
-Look at how many reads they got:
+### Read in taxonomy and data files if not beginning from raw sequencing reads ###
+
+
+```{r}
+# quick look at the taxonomy before collapsing it:
+uncollapsed_taxonomy <- read_csv("csv_outputs/fecal_rerun_inrange_uncollapsed_taxonomy_mifish.csv")
+
+collapsed_taxonomy <- read_csv("csv_outputs/fecal_rerun_inrange_collapsed_fecal_mifish_taxonomy.csv")
+
+```
+
+
+
+Look at how many reads each sample got:
 
 ```{r}
 df <- read_csv("csv_outputs/NFSfecal_MiFish_ASVtable_rerun.csv") %>%
@@ -648,9 +670,12 @@ sample_df %>%
   )
 
 ```
-stuff in the extraction blanks?
+Most samples had a decent number of reads, it's just that some of them are primarily fur seal reads, which would be typical of cases when very little/no prey DNA is available.
+
+
+Stuff in the extraction blanks?
 ```{r closer-look-at-extraction-blanks}
-df %>%
+sample_df %>%
   filter(reads > 0) %>%
   left_join(., collapsed_taxonomy, by = "ASV") %>%
   filter(str_detect(sample, "EB")) %>%
@@ -665,12 +690,11 @@ df %>%
   )
 
 ```
-Particularly plate 2 has a really consistent pattern of reads in the extraction blanks.
+Particularly plate 2 has a really consistent pattern of reads in the extraction blanks. That suggests contamination (in this case, with nearshore, eelgrass species).
 
 Also look at the negative controls:
-
-```{r}
-df %>%
+```{r negative-controls}
+sample_df %>%
  filter(reads > 0) %>%
   left_join(., collapsed_taxonomy, by = "ASV") %>%
   filter(str_detect(sample, "NC")) %>%
@@ -686,10 +710,11 @@ df %>%
 
 
 ```
+The negative control for plate 2 similarly shows contamination consistent with the extraction blanks.
 
 If we remove plate 2, what does that look like?
-```{r}
-df %>%
+```{r negative-controls-without-plate2}
+sample_df %>%
  filter(reads > 0) %>%
   left_join(., collapsed_taxonomy, by = "ASV") %>%
   filter(str_detect(sample, "NC")) %>%
@@ -705,7 +730,8 @@ df %>%
   )
 
 ```
-much cleaner.
+Notably, even without plate 2, there are >6000 reads in the negative control for plate 1 and 1200 reads in the negative for plate 3. The species represented are the most abundant in the dataset, which is what we'd expect.
+
 
 Ok, given that contamination, I can remove plate 2 all together and then see what I can do about the mock community species by filtering based on controls.
 
@@ -716,7 +742,7 @@ sample_metadata <- readxl::read_xlsx("../data/NFS_metadata_20241001.xlsx")
 ```
 
 
-# Look at positive and negative controls for mock community species
+# Look at positive and negative controls
 
 ```{r positive-control}
 sample_df %>%
@@ -726,22 +752,35 @@ sample_df %>%
   geom_bar(stat = "identity")
 
 ```
-Sturgeon doesn't show up because it's technically out of range.
+Sturgeon, our positive control species doesn't show up because it's technically out of geographic range.
 
+If we look at just the stuff that got into the PC that shouldn't be there, excluding Plate 2:
+```{r index-hopping-species-in-the-positive-control}
+sample_df %>%
+  filter(ablg == "PC") %>%
+  left_join(., collapsed_taxonomy) %>%
+  filter(sample != "PC-plate2") %>%
+  filter(!is.na(taxon)) %>%
+  # and what if we exclude fur seal?
+  #filter(taxon != "Callorhinus ursinus") %>%
+  ggplot(aes(x = sample, y = reads, fill = taxon)) +
+  geom_bar(stat = "identity")
 
-The contamination in the PC look reasonable except for the Sebastes and Cymatogaster aggregata, and Hexagrammidae. Hard to say on the Gadus. But, I could safely remove that number of reads of each of those species from all samples...
+```
+All of those are reasonable prey species, and the index-hopping seems to cause a maximum of ~400 reads of Oncorhynchus to be in the PC when it shouldn't be.
 
 
 ```{r negative-controls}
 sample_df %>%
   filter(ablg == "NC") %>%
   left_join(., collapsed_taxonomy) %>%
-  filter(!taxon %in% c("Callorhinus ursinus", "Leuroglossus schmidti")) %>%
+  #filter(!taxon %in% c("Callorhinus ursinus", "Leuroglossus schmidti")) %>%
+  filter(sample != "NC-plate2") %>%
   ggplot(aes(x = sample, y = reads, fill = taxon)) +
   geom_bar(stat = "identity") 
 
 ```
-
+Trying to determine if there's a good way to remove species detections that are likely caused by contamination from the eelgrass mock community samples - in addition to removing the data from plate 2.
 
 What species were actually in the mock communities?
 ```{r nearshore-eelgrass-mock-community-species}
@@ -757,7 +796,7 @@ sample_df %>%
    ggplot(aes(x = sample, y = reads, fill = taxon)) +
   geom_bar(stat = "identity") 
 ```
-It seems like these are all likely candidates for removal from scat samples. 
+It seems like these are all likely candidates for removal from scat samples. Notably, only sockeye salmon is present in plates 1 and 3. But sockeye could also be a reasonable prey item from Bogosolof.
 
 ```{r mock-comm-species-in-samples}
 sample_df %>%
@@ -788,10 +827,12 @@ Go through the previous filtering steps from the decontamination Rmd, but then d
 ## Step 1. Account for tag-jumping by using the positive controls 
 
 subtract the proportion of reads that jumped into the positive control samples from each environmental sample 
+remove plate 2 early on!
 
 ```{r tag-jumping-by-ASVs-in-PC}
 # on a per-plate basis, what % of each ASV should be subtracted from the samples?
 asv_prop_df <- sample_df %>%
+  filter(plate != "plate2") %>%
   group_by(sample) %>%
   mutate(total_reads = sum(reads)) %>%
   mutate(asv_prop = reads/total_reads)
@@ -952,7 +993,7 @@ clean_df_filtered %>%
 
 From this list, we definitely can remove the mock community species that are clearly wrong.
 
-```{r}
+```{r remove-eelgrass-species-due-to-contamination}
 # remove obvious species and then check replicates for Sebastes and Gadus
 clean_df <- clean_df_filtered %>%
   filter(!taxon %in% c("Ammodytes personatus", "Cymatogaster aggregata", "Lepidopsetta", "Leptocottus armatus", "Lumpenus sagitta", "Ophiodon elongatus", "Pholis laeta", "Syngnathus leptorhynchus", "Sebastes", "Ammodytes hexapterus")) %>%
@@ -1108,20 +1149,184 @@ filtered_fecal_dataset %>%
 
 ```
 
+How many total prey reads per sample in this dataframe?
+```{r}
+prey_reads <- filtered_fecal_dataset %>%
+  group_by(ablg, plate_replicate, extraction_replicate) %>%
+  mutate(total_reads = sum(taxon_reads)) %>%
+  select(ablg, total_reads) %>%
+  unique() 
+
+prey_reads %>%
+  ggplot(aes(x = reorder(ablg, total_reads), y = total_reads)) +
+  geom_bar(stat = "identity") +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate)) +
+  theme(
+    axis.text.x = element_text(angle = 90)
+  )
+```
+
+```{r figure-out-prey-reads-by-scats-vs-fecal-loops}
+prey_reads %>%
+  left_join(., sample_metadata, by = c("ablg" = "extraction_ID")) %>%
+  group_by(source) %>%
+  summarise(mean_prey_reads = mean(total_reads))
+  
+```
+Interesting! On average, fecal loops have more prey reads than scats (possibly due to degradation?)
+
+```{r plot-the-distribution-of-prey-reads-by-fecal-loop-vs-scat}
+prey_reads %>%
+  left_join(., sample_metadata, by = c("ablg" = "extraction_ID")) %>%
+  group_by(source) %>%
+  ggplot(aes(x = reorder(ablg, total_reads), y = total_reads, fill = extraction_replicate)) +
+  geom_bar(stat = "identity") +
+  facet_grid(rows = vars(plate_replicate), cols = vars(source), scales = "free", space = "free") +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90)
+  )
+
+```
+How many reads are the lowest ones in that plot?
+```{r}
+prey_reads %>%
+  left_join(., sample_metadata, by = c("ablg" = "extraction_ID")) %>%
+  group_by(source) %>%
+  filter(total_reads < 1000) %>%
+  ggplot(aes(x = reorder(ablg, total_reads), y = total_reads, fill = extraction_replicate)) +
+  geom_bar(stat = "identity") +
+  facet_grid(rows = vars(plate_replicate), cols = vars(source), scales = "free", space = "free") +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90)
+  )
+
+
+```
+Another question is whether the prey composition of these low-read depth samples are qualitatively different than the high-read depth samples?
+
+```{r composition-of-low-read-depth-samples}
+prey_reads %>%
+  left_join(., sample_metadata, by = c("ablg" = "extraction_ID")) %>%
+  group_by(source) %>%
+  filter(total_reads < 1000) %>%
+  select(ablg, alternative_ID, extraction_replicate, plate_replicate, source, total_reads) %>%
+  inner_join(., filtered_fecal_dataset) %>%
+  ggplot(aes(x = reorder(alternative_ID, total_reads), y = taxon_reads, fill = taxon)) +
+  geom_bar(stat = "identity") +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90)
+  ) +
+  labs(x = "sample")
+
+
+```
+Those replicates are fairly heterogenenous. We could even use Bray-Curtis to evaluate how similar/dissimilar they are if we wanted.
+
+```{r composition-of-high-read-depth-samples}
+prey_reads_meta <- prey_reads %>%
+  left_join(., sample_metadata, by = c("ablg" = "extraction_ID")) %>%
+  group_by(source) 
+
+prey_reads_meta %>%
+  filter(total_reads > 1000) %>%
+  select(ablg, alternative_ID, extraction_replicate, plate_replicate, source, total_reads) %>%
+  inner_join(., filtered_fecal_dataset)  %>%
+  ggplot(aes(x = reorder(alternative_ID, total_reads), y = taxon_reads, fill = taxon)) +
+  geom_bar(stat = "identity") +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90)
+  ) +
+  labs(x = "sample")
+
+```
+It makes me a little skeptical that the overall richness for all samples with higher read depth is lower than the richness for samples with low read depth. Intuitively, the reverse should be true because there are more total samples with high read depths (34) vs. low read depths (12).
+
+Bray-Curtis for all samples:
+```{r}
+library(vegan)
+
+# format the df for bray-curtis
+bc_df <- prey_reads %>%
+  left_join(., sample_metadata, by = c("ablg" = "extraction_ID")) %>%
+  select(ablg, alternative_ID, extraction_replicate, plate_replicate, source, total_reads) %>%
+  inner_join(., filtered_fecal_dataset) %>%
+  ungroup() %>%
+  select(alternative_ID, extraction_replicate, plate_replicate, taxon, taxon_reads) %>%
+  unite(sample, alternative_ID, extraction_replicate, plate_replicate, sep = "_") %>%
+  pivot_wider(names_from = taxon, values_from = taxon_reads) %>%
+  mutate(across(where(is.numeric), ~replace(., is.na(.), 0))) # switch NAs to zeros
+
+# remove sample ids because only numeric columns are accepted.
+rownames(bc_df) <- bc_df$sample
+bc_matrix <- vegdist(bc_df[, -1], method = "bray")
+
+# Convert dist object to a square matrix
+bc_mat <- as.matrix(bc_matrix)
+
+# Assign your site IDs to both rows and columns
+rownames(bc_mat) <- bc_df$sample
+colnames(bc_mat) <- bc_df$sample
+
+```
+
+```{r}
+# Convert the upper triangle of your labeled matrix to a 3-column dataframe
+# (Removes self-comparisons on the diagonal and duplicate mirror pairs)
+bc_long <- as.data.frame(as.table(bc_mat))
+colnames(bc_long) <- c("sample1", "sample2", "Bray_Curtis")
+
+# Keep only unique pairs (removes SiteA vs SiteA and duplicate SiteB vs SiteA)
+bc_long <- bc_long[upper.tri(bc_mat), ]
+
+bc_filtered_df <- bc_long %>%
+  separate(sample1, into = c("alternative_ID1", "extraction_replicate1", "plate_replicate1"), sep = "_", remove = F) %>%
+  separate(sample2, into = c("alternative_ID2", "extraction_replicate2", "plate_replicate2"), sep = "_", remove = F) %>%
+  filter(alternative_ID1 == alternative_ID2)
+  
+```
+
+```{r dissimilar-sample-replicates}
+dissim_samples <- bc_filtered_df %>%
+  filter(Bray_Curtis > 0.5) %>%
+  select(alternative_ID1) %>%
+  unique() %>%
+  rename(alternative_ID = alternative_ID1)
+  
+dissim_samples %>%
+  left_join(prey_reads_meta) %>%
+  select(ablg, alternative_ID, extraction_replicate, plate_replicate, source, total_reads) %>%
+  inner_join(., filtered_fecal_dataset)  %>%
+  ggplot(aes(x = reorder(alternative_ID, total_reads), y = taxon_reads, fill = taxon)) +
+  geom_bar(stat = "identity") +
+  geom_hline(yintercept = 1000, linetype = "dashed", color = "red") +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 0.9)
+  ) +
+  labs(x = "sample")
+  
+```
+There are 18 samples with Bray-Curtis dissimilarity > 0.5
+
+Seems like a disproportionate number are the low read depth samples.
+
 ```{r output-for-tonya}
+# without 1000 read-depth threshold!
 filtered_fecal_dataset %>%
   write_csv("csv_outputs/NFS_filtered_fecal_dataset_2023_rerun.csv")
 
-
 ```
 
 
 ```{r}
-library(tidyverse)
-```
-
-```{r}
-df <- read_csv("csv_outputs/NFS_filtered_fecal_dataset_2023_rerun.csv")
+#df <- read_csv("csv_outputs/NFS_filtered_fecal_dataset_2023_rerun.csv")
 ```
 ```{r}
 palette_14 <- c(
@@ -1145,7 +1350,7 @@ palette_14 <- c(
 
 
 ```{r}
-df %>%
+filtered_fecal_dataset %>%
   # group_by(alternative_ID, taxon) %>%
   # mutate(prop_sample_reads = mean(taxon_reads)) %>%
   ggplot(aes(x = alternative_ID, y = taxon_reads, fill = reorder(taxon, -taxon_reads))) +
@@ -1160,5 +1365,191 @@ df %>%
        x = "sample",
        y = "sequencing reads")
   
+ggsave("pdf_outputs/bogo_fecal_mifish_rerun.png", width = 10, height = 5)
+```
+
+In general, good stats to report would be mean number of taxa per sample (fecal loop vs. scat), diversity/richness, anything else?
+
+**double check Engraulis mordax -- nothing close in the mock communities.
+```{r}
+filtered_fecal_dataset %>%
+  #filter(taxon == "Engraulis mordax")
+  filter(alternative_ID == "AN009RY") %>%
+  group_by(extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  select(alternative_ID, plate_replicate, extraction_replicate, taxon, replicate_reads, taxon_prop) %>%
+  ggplot(aes(x = alternative_ID, y = taxon_prop, fill = reorder(taxon, -taxon_prop))) +
+  geom_bar(stat = "identity")  +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = .95, size = 7)
+  ) +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  scale_fill_manual(values = palette_14) +
+  labs(fill = "prey species",
+       x = "sample",
+       y = "sequencing reads")
+
+  
+```
+I don't like that it only shows up in one out of 4 replicates.
+
+
+```{r}
+filtered_fecal_dataset %>%
+  #filter(taxon == "Engraulis mordax")
+  filter(alternative_ID == "AN009RY") %>%
+  group_by(extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  ggplot(aes(x = alternative_ID, y = taxon_reads, fill = reorder(taxon, -taxon_prop))) +
+  geom_bar(stat = "identity")  +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = .95, size = 7)
+  ) +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  scale_fill_manual(values = palette_14) +
+  labs(fill = "prey species",
+       x = "sample",
+       y = "sequencing reads")
+```
+
+In comparison, what do the other fecal loops look like, read-wise?
+
+```{r}
+filtered_fecal_dataset %>%
+  #filter(taxon == "Engraulis mordax")
+  filter(source == "fecal loop") %>%
+  group_by(alternative_ID, extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  ungroup() %>%
+  filter(replicate_reads > 1000) %>%
+  ggplot(aes(x = alternative_ID, y = taxon_reads, fill = reorder(taxon, -taxon_prop))) +
+  geom_bar(stat = "identity")  +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = .95, size = 7)
+  ) +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  scale_fill_manual(values = palette_14) +
+  labs(fill = "prey species",
+       x = "sample",
+       y = "sequencing reads")
+
+```
+
+Ok, so using the >1000 reads/replicate filter gets rid of that fecal loop sample but doesn't impact the other fecal loops.
+
+Does it affect other samples?
+```{r}
+filtered_fecal_dataset %>%
+  group_by(alternative_ID, extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  ungroup() %>%
+  filter(replicate_reads < 1000) %>%
+  ggplot(aes(x = alternative_ID, y = taxon_reads, fill = reorder(taxon, -taxon_reads))) +
+  geom_bar(stat = "identity")  +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = .95, size = 7)
+  ) +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  scale_fill_manual(values = palette_14) +
+  labs(fill = "prey species",
+       x = "sample",
+       y = "sequencing reads",
+       title = "samples with < 1000 reads per replicate")
+
+ggsave("pdf_outputs/bogo_fecal_mifish_samples_lessThan1000reads.png", width = 8, height = 5)
+```
+
+
+```{r}
+filtered_fecal_dataset %>%
+  group_by(alternative_ID, extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  ungroup() %>%
+  filter(replicate_reads > 1000) %>%
+  ggplot(aes(x = alternative_ID, y = taxon_reads, fill = reorder(taxon, -taxon_reads))) +
+  geom_bar(stat = "identity")  +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = .95, size = 7)
+  ) +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  scale_fill_manual(values = palette_14) +
+  labs(fill = "prey species",
+       x = "sample",
+       y = "sequencing reads",
+       title = "samples with > 1000 reads per replicate")
+
+ggsave("pdf_outputs/bogo_fecal_mifish_samples_moreThan1000reads.png", width = 11, height = 5)
+```
+
+Total number of samples if I use the >1000 read/rep threshold:
+```{r}
+filtered_fecal_dataset %>%
+  group_by(alternative_ID, extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  ungroup() %>%
+  filter(replicate_reads > 1000) %>%
+  select(alternative_ID) %>%
+  unique()
+
+```
+
+```{r}
+# how many samples drop out?
+filtered_fecal_dataset %>%
+  select(alternative_ID) %>%
+  unique() 
+
+43-34
+
+```
+
+Alternatively, I could require a species to be seen in 2/4 replicates:
+```{r}
+filtered_fecal_dataset %>%
+  group_by(alternative_ID, taxon) %>%
+  add_tally(name = "n_replicates") %>%
+  filter(n_replicates > 1) %>%
+  group_by(alternative_ID, extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  ungroup() %>%
+  ggplot(aes(x = alternative_ID, y = taxon_reads, fill = reorder(taxon, -taxon_reads))) +
+  geom_bar(stat = "identity")  +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = .95, size = 7)
+  ) +
+  facet_grid(rows = vars(plate_replicate), cols = vars(extraction_replicate), scales = "free", space = "free") +
+  scale_fill_manual(values = palette_14) +
+  labs(fill = "prey species",
+       x = "sample",
+       y = "sequencing reads",
+       title = "taxa found in 2 or more replicates per sample")
+
+
+ggsave("pdf_outputs/bogo_fecal_mifish_samples_twoReplicates.png", width = 11, height = 5)
+```
+
+
+output dataframe:
+```{r 1000-read-depth-filter-per-replicate}
+filtered_fecal_dataset %>%
+  group_by(alternative_ID, extraction_replicate, plate_replicate) %>%
+  mutate(replicate_reads = sum(taxon_reads)) %>%
+  mutate(taxon_prop = taxon_reads/replicate_reads) %>%
+  ungroup() %>%
+  filter(replicate_reads > 1000) %>%
+  write_csv("csv_outputs/bogoslof_fecal_rerun_mifish_1000readDepthFilter_20261001.csv")
 ```
 
