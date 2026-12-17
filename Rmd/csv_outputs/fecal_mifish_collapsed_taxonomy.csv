@@ -1,0 +1,675 @@
+ASV,taxon,taxonomic_level
+ASV386,Actinopteri,class
+ASV447,Actinopteri,class
+ASV526,Actinopteri,class
+ASV64,Actinopteri,class
+ASV701,Actinopteri,class
+ASV76,Actinopteri,class
+ASV158,Perciformes,order
+ASV476,Perciformes,order
+ASV103,Hexagrammidae,family
+ASV113,Gadidae,family
+ASV118,Sebastidae,family
+ASV120,Gadidae,family
+ASV124,Gadidae,family
+ASV135,Sebastidae,family
+ASV142,Gadidae,family
+ASV15,Gadidae,family
+ASV152,Pleuronectidae,family
+ASV153,Sebastidae,family
+ASV154,Gadidae,family
+ASV156,Gadidae,family
+ASV157,Sebastidae,family
+ASV162,Pleuronectidae,family
+ASV166,Gadidae,family
+ASV170,Gadidae,family
+ASV171,Sebastidae,family
+ASV172,Sebastidae,family
+ASV176,Hexagrammidae,family
+ASV177,Gadidae,family
+ASV181,Ammodytidae,family
+ASV182,Sebastidae,family
+ASV183,Gadidae,family
+ASV187,Gadidae,family
+ASV189,Pleuronectidae,family
+ASV193,Gadidae,family
+ASV196,Gadidae,family
+ASV201,Pleuronectidae,family
+ASV202,Gadidae,family
+ASV205,Gadidae,family
+ASV21,Gadidae,family
+ASV210,Gadidae,family
+ASV212,Stichaeidae,family
+ASV215,Pleuronectidae,family
+ASV218,Pleuronectidae,family
+ASV219,Stichaeidae,family
+ASV221,Sebastidae,family
+ASV222,Gadidae,family
+ASV223,Sebastidae,family
+ASV228,Ammodytidae,family
+ASV229,Pleuronectidae,family
+ASV232,Sebastidae,family
+ASV234,Ammodytidae,family
+ASV24,Sebastidae,family
+ASV241,Clupeidae,family
+ASV242,Ammodytidae,family
+ASV243,Sebastidae,family
+ASV245,Gadidae,family
+ASV246,Ammodytidae,family
+ASV25,Sebastidae,family
+ASV251,Ammodytidae,family
+ASV253,Sebastidae,family
+ASV255,Clupeidae,family
+ASV258,Ammodytidae,family
+ASV266,Gadidae,family
+ASV27,Gadidae,family
+ASV271,Gadidae,family
+ASV286,Sebastidae,family
+ASV293,Gadidae,family
+ASV298,Sebastidae,family
+ASV30,Sebastidae,family
+ASV300,Ammodytidae,family
+ASV319,Clupeidae,family
+ASV32,Cottidae,family
+ASV324,Gadidae,family
+ASV328,Gadidae,family
+ASV329,Ammodytidae,family
+ASV33,Stichaeidae,family
+ASV331,Sebastidae,family
+ASV333,Pleuronectidae,family
+ASV345,Pleuronectidae,family
+ASV36,Gadidae,family
+ASV360,Pleuronectidae,family
+ASV366,Pleuronectidae,family
+ASV370,Ammodytidae,family
+ASV372,Gadidae,family
+ASV373,Gadidae,family
+ASV385,Sebastidae,family
+ASV39,Pleuronectidae,family
+ASV393,Gadidae,family
+ASV396,Sebastidae,family
+ASV398,Gadidae,family
+ASV403,Gadidae,family
+ASV414,Sebastidae,family
+ASV415,Pleuronectidae,family
+ASV419,Sebastidae,family
+ASV421,Hexagrammidae,family
+ASV424,Ammodytidae,family
+ASV43,Pleuronectidae,family
+ASV433,Sebastidae,family
+ASV434,Sebastidae,family
+ASV437,Pleuronectidae,family
+ASV445,Pleuronectidae,family
+ASV446,Gadidae,family
+ASV450,Sebastidae,family
+ASV453,Clupeidae,family
+ASV457,Pleuronectidae,family
+ASV460,Sebastidae,family
+ASV465,Gadidae,family
+ASV466,Sebastidae,family
+ASV467,Sebastidae,family
+ASV478,Ammodytidae,family
+ASV480,Gadidae,family
+ASV481,Gadidae,family
+ASV497,Pleuronectidae,family
+ASV500,Pleuronectidae,family
+ASV505,Sebastidae,family
+ASV507,Sebastidae,family
+ASV51,Gadidae,family
+ASV511,Pleuronectidae,family
+ASV517,Stichaeidae,family
+ASV519,Clupeidae,family
+ASV521,Gadidae,family
+ASV522,Clupeidae,family
+ASV523,Gadidae,family
+ASV528,Cottidae,family
+ASV529,Sebastidae,family
+ASV538,Pleuronectidae,family
+ASV552,Pleuronectidae,family
+ASV555,Clupeidae,family
+ASV556,Gadidae,family
+ASV557,Clupeidae,family
+ASV558,Osmeridae,family
+ASV559,Sebastidae,family
+ASV56,Pleuronectidae,family
+ASV562,Pleuronectidae,family
+ASV572,Clupeidae,family
+ASV575,Clupeidae,family
+ASV582,Gadidae,family
+ASV589,Ammodytidae,family
+ASV59,Gadidae,family
+ASV60,Ammodytidae,family
+ASV603,Gadidae,family
+ASV610,Pleuronectidae,family
+ASV612,Gadidae,family
+ASV63,Sebastidae,family
+ASV631,Pleuronectidae,family
+ASV643,Gadidae,family
+ASV653,Pleuronectidae,family
+ASV660,Stichaeidae,family
+ASV663,Ammodytidae,family
+ASV665,Stichaeidae,family
+ASV67,Clupeidae,family
+ASV672,Stichaeidae,family
+ASV678,Ammodytidae,family
+ASV684,Ammodytidae,family
+ASV686,Ammodytidae,family
+ASV689,Clupeidae,family
+ASV694,Ammodytidae,family
+ASV702,Clupeidae,family
+ASV709,Pleuronectidae,family
+ASV710,Sebastidae,family
+ASV712,Stichaeidae,family
+ASV714,Ammodytidae,family
+ASV717,Pleuronectidae,family
+ASV722,Gadidae,family
+ASV725,Gadidae,family
+ASV726,Gadidae,family
+ASV735,Sebastidae,family
+ASV749,Howellidae,family
+ASV756,Ammodytidae,family
+ASV759,Pleuronectidae,family
+ASV761,Pleuronectidae,family
+ASV764,Hexagrammidae,family
+ASV773,Clupeidae,family
+ASV783,Howellidae,family
+ASV784,Clupeidae,family
+ASV785,Ammodytidae,family
+ASV789,Sebastidae,family
+ASV793,Hexagrammidae,family
+ASV794,Stichaeidae,family
+ASV80,Clupeidae,family
+ASV801,Clupeidae,family
+ASV802,Ammodytidae,family
+ASV805,Gadidae,family
+ASV818,Clupeidae,family
+ASV826,Stichaeidae,family
+ASV827,Pleuronectidae,family
+ASV828,Clupeidae,family
+ASV83,Gadidae,family
+ASV836,Clupeidae,family
+ASV840,Hexagrammidae,family
+ASV841,Gadidae,family
+ASV843,Gadidae,family
+ASV847,Hexagrammidae,family
+ASV849,Stichaeidae,family
+ASV857,Ammodytidae,family
+ASV861,Ammodytidae,family
+ASV864,Ammodytidae,family
+ASV873,Pleuronectidae,family
+ASV97,Hexagrammidae,family
+ASV98,Pleuronectidae,family
+ASV100,Syngnathus,genus
+ASV104,Bathymaster,genus
+ASV107,Leuroglossus,genus
+ASV108,Poromitra,genus
+ASV109,Leuroglossus,genus
+ASV114,Sebastes,genus
+ASV115,Oncorhynchus,genus
+ASV117,Oncorhynchus,genus
+ASV121,Leuroglossus,genus
+ASV131,Gadus,genus
+ASV134,Leuroglossus,genus
+ASV137,Leuroglossus,genus
+ASV140,Leuroglossus,genus
+ASV141,Gadus,genus
+ASV143,Anoplarchus,genus
+ASV145,Oncorhynchus,genus
+ASV148,Leuroglossus,genus
+ASV149,Stenobrachius,genus
+ASV155,Stenobrachius,genus
+ASV159,Oncorhynchus,genus
+ASV16,Acipenser,genus
+ASV160,Oncorhynchus,genus
+ASV161,Acipenser,genus
+ASV163,Hexagrammos,genus
+ASV165,Oncorhynchus,genus
+ASV167,Blepsias,genus
+ASV168,Oncorhynchus,genus
+ASV17,Oncorhynchus,genus
+ASV174,Atheresthes,genus
+ASV178,Oncorhynchus,genus
+ASV18,Oncorhynchus,genus
+ASV185,Leuroglossus,genus
+ASV195,Leuroglossus,genus
+ASV20,Oncorhynchus,genus
+ASV200,Oncorhynchus,genus
+ASV203,Citharichthys,genus
+ASV207,Gadus,genus
+ASV213,Oncorhynchus,genus
+ASV22,Oncorhynchus,genus
+ASV224,Gadus,genus
+ASV227,Oncorhynchus,genus
+ASV230,Leuroglossus,genus
+ASV237,Leuroglossus,genus
+ASV238,Oncorhynchus,genus
+ASV239,Oncorhynchus,genus
+ASV244,Leuroglossus,genus
+ASV247,Pholis,genus
+ASV248,Leuroglossus,genus
+ASV254,Acipenser,genus
+ASV262,Acipenser,genus
+ASV268,Leuroglossus,genus
+ASV273,Oncorhynchus,genus
+ASV276,Oncorhynchus,genus
+ASV277,Leuroglossus,genus
+ASV279,Leuroglossus,genus
+ASV28,Oncorhynchus,genus
+ASV283,Leuroglossus,genus
+ASV284,Leuroglossus,genus
+ASV29,Oncorhynchus,genus
+ASV290,Pholis,genus
+ASV291,Acipenser,genus
+ASV297,Gadus,genus
+ASV299,Gadus,genus
+ASV3,Leuroglossus,genus
+ASV305,Hexagrammos,genus
+ASV309,Oncorhynchus,genus
+ASV31,Leuroglossus,genus
+ASV311,Acipenser,genus
+ASV313,Leuroglossus,genus
+ASV315,Acipenser,genus
+ASV316,Syngnathus,genus
+ASV317,Stenobrachius,genus
+ASV321,Micropterus,genus
+ASV322,Leuroglossus,genus
+ASV323,Leuroglossus,genus
+ASV325,Stenobrachius,genus
+ASV327,Oncorhynchus,genus
+ASV332,Blepsias,genus
+ASV337,Leuroglossus,genus
+ASV34,Leuroglossus,genus
+ASV340,Gadus,genus
+ASV346,Acipenser,genus
+ASV35,Stenobrachius,genus
+ASV350,Leuroglossus,genus
+ASV352,Acipenser,genus
+ASV355,Leuroglossus,genus
+ASV356,Gadus,genus
+ASV357,Leuroglossus,genus
+ASV359,Anoplarchus,genus
+ASV361,Acipenser,genus
+ASV362,Oncorhynchus,genus
+ASV364,Leuroglossus,genus
+ASV365,Sebastes,genus
+ASV369,Leuroglossus,genus
+ASV37,Hexagrammos,genus
+ASV376,Clupea,genus
+ASV38,Stenobrachius,genus
+ASV380,Leuroglossus,genus
+ASV382,Gadus,genus
+ASV387,Leuroglossus,genus
+ASV388,Syngnathus,genus
+ASV391,Oncorhynchus,genus
+ASV399,Oncorhynchus,genus
+ASV402,Sebastes,genus
+ASV404,Acipenser,genus
+ASV405,Leuroglossus,genus
+ASV406,Oncorhynchus,genus
+ASV407,Oncorhynchus,genus
+ASV408,Oncorhynchus,genus
+ASV41,Oncorhynchus,genus
+ASV410,Oncorhynchus,genus
+ASV411,Acipenser,genus
+ASV413,Gadus,genus
+ASV418,Pholis,genus
+ASV420,Leuroglossus,genus
+ASV423,Atheresthes,genus
+ASV426,Acipenser,genus
+ASV429,Oncorhynchus,genus
+ASV435,Oncorhynchus,genus
+ASV436,Oncorhynchus,genus
+ASV438,Gadus,genus
+ASV439,Acipenser,genus
+ASV44,Oncorhynchus,genus
+ASV442,Stenobrachius,genus
+ASV443,Blepsias,genus
+ASV448,Blepsias,genus
+ASV456,Lepidopsetta,genus
+ASV458,Gadus,genus
+ASV459,Oncorhynchus,genus
+ASV46,Leuroglossus,genus
+ASV461,Leuroglossus,genus
+ASV463,Oncorhynchus,genus
+ASV464,Gadus,genus
+ASV468,Acipenser,genus
+ASV47,Oncorhynchus,genus
+ASV470,Oncorhynchus,genus
+ASV471,Leuroglossus,genus
+ASV473,Leuroglossus,genus
+ASV474,Gadus,genus
+ASV475,Stenobrachius,genus
+ASV482,Gadus,genus
+ASV483,Oncorhynchus,genus
+ASV484,Sebastes,genus
+ASV485,Gadus,genus
+ASV489,Acipenser,genus
+ASV49,Gasterosteus,genus
+ASV492,Syngnathus,genus
+ASV496,Gadus,genus
+ASV498,Leuroglossus,genus
+ASV50,Stenobrachius,genus
+ASV502,Pleuronichthys,genus
+ASV506,Acipenser,genus
+ASV513,Hexagrammos,genus
+ASV518,Leuroglossus,genus
+ASV52,Blepsias,genus
+ASV520,Pholis,genus
+ASV524,Acipenser,genus
+ASV525,Sebastes,genus
+ASV527,Hexagrammos,genus
+ASV532,Pleuronichthys,genus
+ASV534,Stenobrachius,genus
+ASV536,Blepsias,genus
+ASV537,Stenobrachius,genus
+ASV54,Leuroglossus,genus
+ASV541,Hexagrammos,genus
+ASV543,Oncorhynchus,genus
+ASV545,Stenobrachius,genus
+ASV547,Pholis,genus
+ASV553,Blepsias,genus
+ASV560,Sebastes,genus
+ASV566,Anoplarchus,genus
+ASV568,Oncorhynchus,genus
+ASV57,Oncorhynchus,genus
+ASV573,Syngnathus,genus
+ASV576,Sebastes,genus
+ASV583,Stenobrachius,genus
+ASV584,Pleuronichthys,genus
+ASV585,Hexagrammos,genus
+ASV591,Oncorhynchus,genus
+ASV593,Gasterosteus,genus
+ASV594,Pholis,genus
+ASV595,Sebastes,genus
+ASV596,Syngnathus,genus
+ASV598,Gadus,genus
+ASV599,Oncorhynchus,genus
+ASV6,Leuroglossus,genus
+ASV600,Acipenser,genus
+ASV602,Oncorhynchus,genus
+ASV608,Sebastes,genus
+ASV609,Oncorhynchus,genus
+ASV61,Stenobrachius,genus
+ASV615,Hexagrammos,genus
+ASV62,Pholis,genus
+ASV620,Bathymaster,genus
+ASV621,Acipenser,genus
+ASV623,Leuroglossus,genus
+ASV625,Hexagrammos,genus
+ASV626,Oncorhynchus,genus
+ASV628,Gasterosteus,genus
+ASV629,Oncorhynchus,genus
+ASV632,Leuroglossus,genus
+ASV633,Oncorhynchus,genus
+ASV647,Oncorhynchus,genus
+ASV655,Pholis,genus
+ASV658,Pleuronichthys,genus
+ASV659,Leuroglossus,genus
+ASV66,Atheresthes,genus
+ASV662,Acipenser,genus
+ASV666,Stenobrachius,genus
+ASV670,Stenobrachius,genus
+ASV674,Bathymaster,genus
+ASV68,Stenobrachius,genus
+ASV683,Oncorhynchus,genus
+ASV685,Artedius,genus
+ASV688,Atheresthes,genus
+ASV69,Leuroglossus,genus
+ASV697,Stenobrachius,genus
+ASV699,Oncorhynchus,genus
+ASV7,Oncorhynchus,genus
+ASV70,Leuroglossus,genus
+ASV700,Pholis,genus
+ASV705,Hexagrammos,genus
+ASV706,Gasterosteus,genus
+ASV707,Hexagrammos,genus
+ASV708,Hexagrammos,genus
+ASV71,Leuroglossus,genus
+ASV72,Oncorhynchus,genus
+ASV728,Hexagrammos,genus
+ASV73,Leuroglossus,genus
+ASV730,Oncorhynchus,genus
+ASV736,Blepsias,genus
+ASV74,Leuroglossus,genus
+ASV746,Stenobrachius,genus
+ASV748,Sebastes,genus
+ASV75,Leuroglossus,genus
+ASV751,Acipenser,genus
+ASV760,Blepsias,genus
+ASV768,Hexagrammos,genus
+ASV769,Leuroglossus,genus
+ASV779,Atheresthes,genus
+ASV78,Oncorhynchus,genus
+ASV781,Pholis,genus
+ASV786,Stenobrachius,genus
+ASV8,Oncorhynchus,genus
+ASV81,Leuroglossus,genus
+ASV810,Syngnathus,genus
+ASV816,Stenobrachius,genus
+ASV82,Oncorhynchus,genus
+ASV831,Leuroglossus,genus
+ASV837,Syngnathus,genus
+ASV838,Syngnathus,genus
+ASV84,Leuroglossus,genus
+ASV85,Stenobrachius,genus
+ASV851,Gasterosteus,genus
+ASV852,Xiphister,genus
+ASV853,Acipenser,genus
+ASV854,Syngnathus,genus
+ASV859,Sardinops,genus
+ASV86,Leuroglossus,genus
+ASV862,Stenobrachius,genus
+ASV87,Leuroglossus,genus
+ASV870,Stenobrachius,genus
+ASV88,Leuroglossus,genus
+ASV89,Leuroglossus,genus
+ASV90,Oncorhynchus,genus
+ASV93,Leuroglossus,genus
+ASV94,Acipenser,genus
+ASV95,Leuroglossus,genus
+ASV96,Leuroglossus,genus
+ASV99,Oncorhynchus,genus
+ASV1,Callorhinus ursinus,species
+ASV10,Callorhinus ursinus,species
+ASV11,Callorhinus ursinus,species
+ASV12,Callorhinus ursinus,species
+ASV13,Callorhinus ursinus,species
+ASV139,Citharichthys stigmaeus,species
+ASV14,Callorhinus ursinus,species
+ASV151,Oncorhynchus tshawytscha,species
+ASV175,Leuroglossus schmidti,species
+ASV19,Callorhinus ursinus,species
+ASV192,Citharichthys stigmaeus,species
+ASV198,Leuroglossus schmidti,species
+ASV2,Callorhinus ursinus,species
+ASV217,Artedius lateralis,species
+ASV220,Leuroglossus schmidti,species
+ASV23,Callorhinus ursinus,species
+ASV250,Gasterosteus aculeatus,species
+ASV257,Leuroglossus schmidti,species
+ASV261,Leptocottus armatus,species
+ASV264,Leuroglossus schmidti,species
+ASV289,Gasterosteus aculeatus,species
+ASV295,Leptocottus armatus,species
+ASV302,Artedius lateralis,species
+ASV348,Leptocottus armatus,species
+ASV363,Leuroglossus schmidti,species
+ASV368,Leptocottus armatus,species
+ASV379,Gasterosteus aculeatus,species
+ASV384,Leuroglossus schmidti,species
+ASV390,Leuroglossus schmidti,species
+ASV394,Gasterosteus aculeatus,species
+ASV397,Leptocottus armatus,species
+ASV4,Callorhinus ursinus,species
+ASV416,Leuroglossus schmidti,species
+ASV417,Leuroglossus schmidti,species
+ASV427,Leuroglossus schmidti,species
+ASV430,Leptocottus armatus,species
+ASV432,Leptocottus armatus,species
+ASV479,Leuroglossus schmidti,species
+ASV491,Gasterosteus aculeatus,species
+ASV494,Blepsias cirrhosus,species
+ASV495,Leptocottus armatus,species
+ASV5,Callorhinus ursinus,species
+ASV501,Gasterosteus aculeatus,species
+ASV512,Leuroglossus schmidti,species
+ASV535,Leptocottus armatus,species
+ASV539,Gasterosteus aculeatus,species
+ASV55,Callorhinus ursinus,species
+ASV550,Leuroglossus schmidti,species
+ASV590,Gasterosteus aculeatus,species
+ASV597,Hydrolagus colliei,species
+ASV611,Gasterosteus aculeatus,species
+ASV627,Leuroglossus schmidti,species
+ASV630,Blepsias cirrhosus,species
+ASV635,Gasterosteus aculeatus,species
+ASV644,Leuroglossus schmidti,species
+ASV648,Gasterosteus aculeatus,species
+ASV649,Leptocottus armatus,species
+ASV65,Callorhinus ursinus,species
+ASV664,Aulorhynchus flavidus,species
+ASV667,Blepsias cirrhosus,species
+ASV682,Leptocottus armatus,species
+ASV691,Leuroglossus schmidti,species
+ASV711,Leuroglossus schmidti,species
+ASV715,Gasterosteus aculeatus,species
+ASV719,Leptocottus armatus,species
+ASV721,Leuroglossus schmidti,species
+ASV724,Leptocottus armatus,species
+ASV734,Gasterosteus aculeatus,species
+ASV753,Leptocottus armatus,species
+ASV758,Gasterosteus aculeatus,species
+ASV77,Leptocottus armatus,species
+ASV776,Gasterosteus aculeatus,species
+ASV804,Gasterosteus aculeatus,species
+ASV807,Pleuronichthys coenosus,species
+ASV812,Gasterosteus aculeatus,species
+ASV815,Citharichthys stigmaeus,species
+ASV833,Gasterosteus aculeatus,species
+ASV839,Artedius lateralis,species
+ASV91,Leuroglossus schmidti,species
+ASV9,Pleurogrammus monopterygius,species
+ASV26,Cymatogaster aggregata,species
+ASV42,Ophiodon elongatus,species
+ASV48,Oncorhynchus gorbuscha,species
+ASV92,Scopelosaurus harryi,species
+ASV116,Acipenser fulvescens,species
+ASV122,Pleurogrammus monopterygius,species
+ASV125,Engraulis mordax,species
+ASV126,Eumetopias jubatus,species
+ASV128,Pleurogrammus monopterygius,species
+ASV129,Enophrys bison,species
+ASV132,Pleurogrammus monopterygius,species
+ASV133,Pleurogrammus monopterygius,species
+ASV144,Pleurogrammus monopterygius,species
+ASV147,Pleurogrammus monopterygius,species
+ASV164,Taurocottus bergii,species
+ASV190,Pleurogrammus monopterygius,species
+ASV197,Pleurogrammus monopterygius,species
+ASV199,Stenobrachius leucopsarus,species
+ASV209,Cymatogaster aggregata,species
+ASV211,Cymatogaster aggregata,species
+ASV216,Oligocottus maculosus,species
+ASV225,Ophiodon elongatus,species
+ASV226,Cymatogaster aggregata,species
+ASV231,Cymatogaster aggregata,species
+ASV233,Blepsias cirrhosus,species
+ASV235,Pleurogrammus monopterygius,species
+ASV236,Blepsias cirrhosus,species
+ASV249,Oligocottus maculosus,species
+ASV252,Pleurogrammus monopterygius,species
+ASV265,Leuroglossus schmidti,species
+ASV267,Cymatogaster aggregata,species
+ASV270,Oncorhynchus keta,species
+ASV272,Cymatogaster aggregata,species
+ASV278,Ophiodon elongatus,species
+ASV281,Artedius fenestralis,species
+ASV282,Ophiodon elongatus,species
+ASV285,Stenobrachius leucopsarus,species
+ASV287,Ophiodon elongatus,species
+ASV292,Pleurogrammus monopterygius,species
+ASV294,Artedius fenestralis,species
+ASV296,Oligocottus maculosus,species
+ASV303,Cymatogaster aggregata,species
+ASV304,Pleurogrammus monopterygius,species
+ASV308,Clinocottus acuticeps,species
+ASV318,Ophiodon elongatus,species
+ASV320,Pleurogrammus monopterygius,species
+ASV326,Pleurogrammus monopterygius,species
+ASV334,Stenobrachius leucopsarus,species
+ASV339,Pleurogrammus monopterygius,species
+ASV351,Ophiodon elongatus,species
+ASV354,Pleurogrammus monopterygius,species
+ASV358,Oligocottus maculosus,species
+ASV367,Cymatogaster aggregata,species
+ASV371,Cymatogaster aggregata,species
+ASV375,Pleurogrammus monopterygius,species
+ASV378,Oligocottus maculosus,species
+ASV381,Pleurogrammus monopterygius,species
+ASV392,Artedius fenestralis,species
+ASV395,Oncorhynchus kisutch,species
+ASV401,Engraulis mordax,species
+ASV422,Ophiodon elongatus,species
+ASV425,Pleurogrammus monopterygius,species
+ASV428,Pleurogrammus monopterygius,species
+ASV440,Pleurogrammus monopterygius,species
+ASV441,Pleurogrammus monopterygius,species
+ASV454,Cymatogaster aggregata,species
+ASV462,Polypera greeni,species
+ASV472,Cymatogaster aggregata,species
+ASV477,Cymatogaster aggregata,species
+ASV493,Pleurogrammus monopterygius,species
+ASV499,Pleurogrammus monopterygius,species
+ASV504,Enophrys bison,species
+ASV508,Gadus chalcogrammus,species
+ASV510,Ophiodon elongatus,species
+ASV515,Ophiodon elongatus,species
+ASV531,Leptocottus armatus,species
+ASV533,Sebastes entomelas,species
+ASV540,Ophiodon elongatus,species
+ASV544,Lumpenus sagitta,species
+ASV561,Enophrys bison,species
+ASV563,Engraulis mordax,species
+ASV567,Acipenser fulvescens,species
+ASV569,Cymatogaster aggregata,species
+ASV570,Pleurogrammus monopterygius,species
+ASV577,Ophiodon elongatus,species
+ASV580,Pleurogrammus monopterygius,species
+ASV587,Cymatogaster aggregata,species
+ASV601,Cymatogaster aggregata,species
+ASV605,Leptocottus armatus,species
+ASV606,Pleurogrammus monopterygius,species
+ASV614,Pleurogrammus monopterygius,species
+ASV622,Oligocottus maculosus,species
+ASV634,Acipenser fulvescens,species
+ASV637,Sebastes zacentrus,species
+ASV639,Pleurogrammus monopterygius,species
+ASV640,Oncorhynchus kisutch,species
+ASV650,Lumpenus sagitta,species
+ASV652,Pleurogrammus monopterygius,species
+ASV656,Ophiodon elongatus,species
+ASV657,Lumpenus sagitta,species
+ASV675,Leptocottus armatus,species
+ASV677,Gasterosteus aculeatus,species
+ASV692,Oncorhynchus kisutch,species
+ASV695,Ophiodon elongatus,species
+ASV698,Engraulis mordax,species
+ASV704,Oncorhynchus nerka,species
+ASV716,Oligocottus maculosus,species
+ASV741,Callorhinus ursinus,species
+ASV743,Cymatogaster aggregata,species
+ASV747,Cymatogaster aggregata,species
+ASV755,Enophrys bison,species
+ASV772,Engraulis mordax,species
+ASV775,Oligocottus maculosus,species
+ASV796,Enophrys bison,species
+ASV799,Ophiodon elongatus,species
+ASV800,Artedius fenestralis,species
+ASV803,Citharichthys sordidus,species
+ASV811,Engraulis mordax,species
+ASV814,Engraulis mordax,species
+ASV819,Enophrys bison,species
+ASV830,Ophiodon elongatus,species
+ASV834,Ophiodon elongatus,species
+ASV844,Cymatogaster aggregata,species
+ASV855,Tetragonurus cuvieri,species

@@ -2,7 +2,7 @@
 title: "fecal-mifish-rerun"
 author: "diana baetscher"
 date: "2026-08-27"
-output: html_document
+output: github_document
 ---
 
 
@@ -70,7 +70,7 @@ Offhand, it looks like there are no empty files, so we'll proceed with dada2.
 
 ## Dada2 and ASV analysis
 
-```{r load-libraries}
+```{r load-libraries2}
 library(dada2)
 library(dplyr)
 ```
@@ -693,7 +693,7 @@ sample_df %>%
 Particularly plate 2 has a really consistent pattern of reads in the extraction blanks. That suggests contamination (in this case, with nearshore, eelgrass species).
 
 Also look at the negative controls:
-```{r negative-controls}
+```{r negative-controls1}
 sample_df %>%
  filter(reads > 0) %>%
   left_join(., collapsed_taxonomy, by = "ASV") %>%
